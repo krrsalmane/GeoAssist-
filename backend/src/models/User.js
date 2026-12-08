@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
-const pointSchema = require('../utils/pointSchema');
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import pointSchema from './PointSchema.js';
 
 
 const userSchema = new mongoose.Schema({
@@ -25,4 +25,4 @@ userSchema.methods.comparePassword = function (plainPassword) {
   return bcrypt.compare(plainPassword, this.password);
 };
 
-module.exports = mongoose.model('User', userSchema);
+export default mongoose.model('User', userSchema);
