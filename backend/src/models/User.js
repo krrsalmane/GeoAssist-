@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
-import pointSchema from './PointSchema.js';
+import pointSchema from '../utils/PointSchema.js';
 
 
 const userSchema = new mongoose.Schema({
