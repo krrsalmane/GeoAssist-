@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as siteService from '../services/siteService.js';
 
-// Charge les sites du client et les secteurs
 export const useSites = ({ includeSites = true, activeSecteursOnly = true } = {}) => {
   const [sites, setSites] = useState([]);
   const [secteurs, setSecteurs] = useState([]);

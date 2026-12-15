@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import * as interventionService from '../services/interventionService.js';
 import * as siteService from '../services/siteService.js';
 
-// Charge la liste des interventions (avec filtres optionnels)
 export const useInterventions = ({ includeSecteurs = false } = {}) => {
   const [interventions, setInterventions] = useState([]);
   const [secteurs, setSecteurs] = useState([]);

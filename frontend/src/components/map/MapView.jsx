@@ -5,12 +5,10 @@ import iconUrl from 'leaflet/dist/images/marker-icon.png';
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
 
-// Correction nécessaire avec Vite pour afficher l'icône par défaut de Leaflet
 L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl, shadowUrl });
 
-const DEFAULT_CENTER = [33.5731, -7.5898]; // Casablanca par défaut
+const DEFAULT_CENTER = [33.5731, -7.5898];
 
-// Recentre la carte quand la position principale change
 const RecenterMap = ({ center }) => {
   const map = useMap();
   useEffect(() => {
@@ -19,7 +17,6 @@ const RecenterMap = ({ center }) => {
   return null;
 };
 
-// Permet de cliquer sur la carte pour choisir un point
 const ClickHandler = ({ onSelect }) => {
   useMapEvents({
     click(event) {

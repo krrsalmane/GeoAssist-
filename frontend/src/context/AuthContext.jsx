@@ -2,7 +2,6 @@ import { createContext, useEffect, useState } from 'react';
 import * as authService from '../services/authService.js';
 import { getToken, setToken, removeToken } from '../services/api.js';
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
@@ -39,7 +38,6 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  // Met à jour l'utilisateur en mémoire (ex: position ou disponibilité)
   const updateUser = (changes) => {
     setUser((prev) => (prev ? { ...prev, ...changes } : prev));
   };

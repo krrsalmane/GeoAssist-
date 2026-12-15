@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-// Récupère la position GPS du navigateur et appelle onSuccess(lat, lng)
 export const useGeolocation = () => {
   const [locating, setLocating] = useState(false);
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as interventionService from '../services/interventionService.js';
 
-// Charge le détail complet d'une intervention (historique et notes)
 export const useInterventionDetails = (interventionId) => {
   const [intervention, setIntervention] = useState(null);
   const [loading, setLoading] = useState(true);

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as interventionService from '../services/interventionService.js';
 
-// Charge les statistiques du client par secteur et par période
 export const useSectorStats = () => {
   const [stats, setStats] = useState([]);
   const [loading, setLoading] = useState(true);

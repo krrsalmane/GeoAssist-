@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as interventionService from '../services/interventionService.js';
 
-// Recherche les interventions disponibles proches du technicien
 export const useNearbyInterventions = (canSearch, initialRayon = 10) => {
   const [results, setResults] = useState([]);
   const [searched, setSearched] = useState(false);

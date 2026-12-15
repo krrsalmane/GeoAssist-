@@ -10,7 +10,6 @@ const api = axios.create({
   baseURL: API_URL,
 });
 
-// Ajoute le token JWT dans chaque requête
 api.interceptors.request.use((config) => {
   const token = getToken();
   if (token) {
@@ -19,7 +18,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Retourne directement response.data et simplifie les erreurs
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
