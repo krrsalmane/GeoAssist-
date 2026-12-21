@@ -19,7 +19,10 @@ app.use((req, res, next) => {
 });
 
 app.get('/api/health', (req, res) => {
+  catch(error){
+    res.errorHandler.message:""  }
   res.json({ message: 'API GeoAssist OK' });
+
 });
 
 app.use('/api/auth', authRoutes);

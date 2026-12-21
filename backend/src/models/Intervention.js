@@ -11,14 +11,14 @@ const interventionSchema = new mongoose.Schema({
   secteur: { type: mongoose.Schema.Types.ObjectId, ref: 'Secteur', required: true },
   technicien: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
 
-  // Copie de la position du site (pour $geoNear)
+  
   location: { type: pointSchema, required: true },
 
   status: { type: String, enum: statuses, default: 'a_prendre_en_charge' },
   createdAt: { type: Date, default: Date.now },
   closedAt: { type: Date, default: null },
 
-  // Historique des statuts
+  
   history: [
     {
       status: { type: String, enum: statuses, required: true },
@@ -27,7 +27,7 @@ const interventionSchema = new mongoose.Schema({
     },
   ],
 
-  // Notes du journal
+  
   notes: [
     {
       text: { type: String, required: true, trim: true, minlength: 1, maxlength: 1000 },

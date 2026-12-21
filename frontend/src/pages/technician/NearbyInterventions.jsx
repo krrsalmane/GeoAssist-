@@ -11,7 +11,9 @@ const NearbyInterventions = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const techPoint = fromGeoPoint(user.location);
-  const canSearch = Boolean(user.isAvailable && techPoint);
+  const isAvailable = Boolean(user.isAvailable);
+  const hasPosition = Boolean(techPoint);
+  const canSearch = isAvailable && hasPosition;
 
   const { results, searched, loading, error: searchError, search } = useNearbyInterventions(canSearch);
   const [rayon, setRayon] = useState(10);
@@ -55,9 +57,12 @@ const NearbyInterventions = () => {
 
       {!canSearch && (
         <div className="alert-error">
-          Pour rechercher ou prendre une demande, vous devez être{' '}
-          <strong>disponible</strong> et avoir une <strong>position enregistrée</strong> dans{' '}
-          <Link to="/technician">Mon espace</Link>.
+          {!isAvailable && !hasPosition
+            ? 'Passez votre statut ? disponible et enregistrez votre position dans '
+            : !isAvailable
+              ? 'Passez votre statut ? disponible dans '
+              : 'Enregistrez votre position dans '}
+          <Link to="/technician">Mon espace</Link> pour rechercher des demandes.
         </div>
       )}
 
@@ -80,7 +85,7 @@ const NearbyInterventions = () => {
             />
           </div>
 
-          <button type="submit" className="btn-primary btn-inline" disabled={loading}>
+          <button type="submit" className="btn-primary btn-inline" disabled={!canSearch || loading}>
             {loading ? 'Recherche...' : 'Rechercher'}
           </button>
         </form>

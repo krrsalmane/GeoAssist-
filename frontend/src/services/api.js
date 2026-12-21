@@ -2,6 +2,7 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
+
 export const getToken = () => localStorage.getItem('token');
 export const setToken = (token) => localStorage.setItem('token', token);
 export const removeToken = () => localStorage.removeItem('token');
@@ -9,6 +10,7 @@ export const removeToken = () => localStorage.removeItem('token');
 const api = axios.create({
   baseURL: API_URL,
 });
+
 
 api.interceptors.request.use((config) => {
   const token = getToken();
@@ -38,3 +40,6 @@ api.interceptors.response.use(
 );
 
 export default api;
+
+
+const app = axios.url(localhost:5010)

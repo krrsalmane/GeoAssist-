@@ -5,7 +5,16 @@ import iconUrl from 'leaflet/dist/images/marker-icon.png';
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
 
-L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl, shadowUrl });
+const markerIcon = new L.Icon({
+  iconUrl,
+  iconRetinaUrl,
+  shadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  tooltipAnchor: [16, -28],
+  shadowSize: [41, 41],
+});
 
 const DEFAULT_CENTER = [33.5731, -7.5898];
 
@@ -55,7 +64,7 @@ const MapView = ({
 
         {/* Marqueur sélectionné (clic sur carte ou position du technicien) */}
         {selected && (
-          <Marker position={[selected.lat, selected.lng]}>
+          <Marker position={[selected.lat, selected.lng]} icon={markerIcon}>
             <Popup>
               Position choisie ({selected.lat.toFixed(4)}, {selected.lng.toFixed(4)})
             </Popup>
@@ -73,7 +82,7 @@ const MapView = ({
 
         {/* Liste des marqueurs (sites ou interventions) */}
         {markers.map((item) => (
-          <Marker key={item.id} position={[item.lat, item.lng]}>
+          <Marker key={item.id} position={[item.lat, item.lng]} icon={markerIcon}>
             <Popup>
               <strong>{item.title}</strong>
               {item.subtitle && (

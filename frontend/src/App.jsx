@@ -15,6 +15,20 @@ const App = () => (
   <Routes>
     <Route path="/login" element={<Login />} />
 
+    <Routes  path="/client" element={
+        <ProtectedRoute role="client">
+          <ClientDashboard />
+        </ProtectedRoute>
+      }>
+        <Route> </Route>
+         <Route> </Route>
+          <Route> </Route>
+           <Route> </Route>
+
+
+
+    </Routes>
+
     {/* Espace Client */}
     <Route
       path="/client"
